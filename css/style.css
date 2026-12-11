@@ -458,3 +458,123 @@ nav a:hover {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Electric typing effect */
+
+.electric-text .char {
+  display: inline-block;
+  position: relative;
+  opacity: 0;
+  animation: electricType 0.25s ease-out forwards;
+}
+
+@keyframes electricType {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+    color: #fff;
+    text-shadow: none;
+  }
+
+  20% {
+    opacity: 1;
+    color: #fff;
+    text-shadow:
+      0 0 5px #fff,
+      0 0 12px #facc15,
+      0 0 25px #facc15;
+  }
+
+  45% {
+    opacity: 1;
+    text-shadow:
+      0 0 8px #fff,
+      0 0 18px #facc15;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+/* SVG lightning sparks */
+
+.electric-text .char {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+}
+
+.electric-text .spark {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  left: 50%;
+  top: 50%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  animation: sparkFade 0.25s ease-out var(--spark-delay) forwards;
+}
+
+.electric-text .spark path {
+  fill: round;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 65;
+  stroke-dashoffset: 65;
+
+  animation: lightningDraw 0.2s ease-out var(--spark-delay) forwards;
+}
+
+.electric-text .spark .main-bolt {
+  stroke: #ffffff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #facc15);
+}
+
+.electric-text .spark .branch {
+  stroke: #facc15;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px #facc15);
+}
+
+@keyframes lightningDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sparkFade {
+
+  0%,
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+/* Initially hide the button */
+.hero-cta {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* Show button after intro */
+.hero-cta.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
